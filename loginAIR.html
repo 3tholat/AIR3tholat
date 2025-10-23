@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3tholat - Sign Up</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        walnut: {
+                            500: '#5C4B3B',
+                            600: '#4A3A2D',
+                            700: '#382C22'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-walnut-600 min-h-screen flex items-center justify-center p-4">
+    <div class="signup-container bg-walnut-700 rounded-xl shadow-2xl overflow-hidden w-full max-w-md">
+        <div class="bg-walnut-500 p-6 text-center">
+            <h1 class="text-3xl font-bold text-white">3tholat</h1>
+            <p class="text-walnut-100 mt-2">ابدأ رحلتك الرياضية اليوم</p>
+</div>
+        
+        <form id="signupForm" class="p-6 space-y-4" action="mailto:Joystickuser94@gmail.com" method="post" enctype="text/plain">
+            <div class="input-group">
+                <label for="name" class="block text-walnut-100 mb-1">Full Name</label>
+                <input type="text" id="name" name="name" required 
+                    class="w-full px-4 py-2 rounded-lg bg-walnut-500 border border-walnut-400 text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="input-group">
+                    <label for="weight" class="block text-walnut-100 mb-1">Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" required 
+                        class="w-full px-4 py-2 rounded-lg bg-walnut-500 border border-walnut-400 text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                
+                <div class="input-group">
+                    <label for="height" class="block text-walnut-100 mb-1">Height (cm)</label>
+                    <input type="number" id="height" name="height" required 
+                        class="w-full px-4 py-2 rounded-lg bg-walnut-500 border border-walnut-400 text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label class="block text-walnut-100 mb-2">Gender</label>
+                <div class="flex space-x-4">
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="gender" value="male" class="text-amber-500" checked>
+                        <span class="ml-2 text-walnut-100">Male</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="gender" value="female" class="text-amber-500">
+                        <span class="ml-2 text-walnut-100">Female</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="gender" value="other" class="text-amber-500">
+                        <span class="ml-2 text-walnut-100">Other</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="email" class="block text-walnut-100 mb-1">Email</label>
+                <input type="email" id="email" name="email" required 
+                    class="w-full px-4 py-2 rounded-lg bg-walnut-500 border border-walnut-400 text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+            
+            <div class="input-group">
+                <label for="password" class="block text-walnut-100 mb-1">Password</label>
+                <div class="relative">
+                    <input type="password" id="password" name="password" required 
+                        class="w-full px-4 py-2 rounded-lg bg-walnut-500 border border-walnut-400 text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-walnut-300 hover:text-amber-400">
+                        <i data-feather="eye" class="h-5 w-5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105">
+                    ابدأ الآن!
+</button>
+            </div>
+            
+            <div class="text-center text-walnut-200 text-sm mt-4">
+                لديك حساب بالفعل؟ <a href="#" class="text-amber-400 hover:underline">تسجيل الدخول</a>
+</div>
+        </form>
+    </div>
+
+    <script>
+        feather.replace();
+        
+        // Toggle password visibility
+        document.querySelector('button[type="button"]').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.setAttribute('data-feather', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                icon.setAttribute('data-feather', 'eye');
+            }
+            feather.replace();
+        });
+        
+        // Form submission handler
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.submit();
+            alert('تم إنشاء ملفك الرياضي بنجاح! تحقق من بريدك الإلكتروني للحصول على التفاصيل.');
+});
+    </script>
+</body>
+</html>
